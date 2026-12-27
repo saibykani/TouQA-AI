@@ -1,5 +1,7 @@
 # Vercel serves only the web interface; the API runs on a container host (see render.yaml).
-backend/
+# backend/vercel.json stays: the older Vercel project rooted at backend/ uses it to redirect.
+backend/*
+!backend/vercel.json
 docs/
 docker-compose.yml
 render.yaml

@@ -41,6 +41,14 @@ npm install
 npm run dev                       # http://localhost:5173, proxies /api to :8000
 ```
 
+### Offline demo
+
+If the website can't reach a backend, it plays back responses recorded from the real API in demo mode: synthetic data and simulated AI. Nothing is sent anywhere, and changes last until the page is reloaded. To record it again after an API change:
+
+```bash
+cd backend && python -m scripts.record_demo
+```
+
 ## 3. Configuration
 
 Configuration lives in `.env` (backend) and in the app's **Integrations** screen. **Never commit `.env`**, and never paste keys into chats or tickets.

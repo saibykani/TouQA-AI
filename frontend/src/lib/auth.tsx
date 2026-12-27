@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, ApiError, setCsrfToken, setUnauthorizedHandler } from "./api";
+import { loadDemo } from "@/demo/demo";
 import type { PublicConfig, SessionInfo, User } from "./types";
 
 interface AuthCtx {
@@ -24,8 +25,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setConfig(await api.get<PublicConfig>("/config"));
     } catch {
-      setStatus("offline");
-      return;
+      // No backend: fall back to the recorded demo instead of a dead end
+      try {
+        await loadDemo();
+        setConfig(await api.get<PublicConfig>("/config"));
+      } catch {
+        setStatus("offline");
+        return;
+      }
     }
     try {
       const s = await api.get<SessionInfo>("/auth/me");

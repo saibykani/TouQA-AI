@@ -1,11 +1,10 @@
 /** Thin fetch wrapper: cookie session, CSRF double-submit, typed errors. */
+import { demoActive, demoRequest } from "@/demo/demo";
+import { ApiError } from "./errors";
+
 const BASE = `${(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "")}/api/v1`;
 
-export class ApiError extends Error {
-  constructor(public status: number, message: string, public code?: string, public detail?: unknown) {
-    super(message);
-  }
-}
+export { ApiError };
 
 let csrfToken: string | null = null;
 export function setCsrfToken(t: string | null | undefined) {
@@ -23,6 +22,7 @@ export function setUnauthorizedHandler(fn: () => void) {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  if (demoActive()) return demoRequest<T>(method, path, body);
   const headers: Record<string, string> = {};
   const isForm = body instanceof FormData;
   if (body !== undefined && !isForm) headers["Content-Type"] = "application/json";

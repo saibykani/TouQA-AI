@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo nothing to install",
+  "buildCommand": "mkdir -p public && echo moved > public/moved.txt",
+  "outputDirectory": "public",
+  "redirects": [{ "source": "/(.*)", "destination": "https://touqa-ai.vercel.app/$1", "permanent": false }]
+}

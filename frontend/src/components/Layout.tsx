@@ -1,3 +1,4 @@
+import { demoActive } from "@/demo/demo";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -157,6 +158,11 @@ export default function Layout() {
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </header>
+        {demoActive() && (
+          <p className="border-b bg-violet-600 px-4 py-2 text-center text-sm text-white">
+            You’re exploring a demo with made-up data. Open AI Test Designer to analyse a requirement and generate test cases.
+          </p>
+        )}
         <main className="mx-auto w-full max-w-[1500px] flex-1 p-4 md:p-6">
           <Outlet />
         </main>
