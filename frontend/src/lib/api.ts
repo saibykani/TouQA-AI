@@ -39,7 +39,7 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       body: body === undefined ? undefined : isForm ? (body as FormData) : JSON.stringify(body),
     });
   } catch {
-    throw new ApiError(0, "Cannot reach the TouQA backend. Check that it is running.");
+    throw new ApiError(0, "Cannot reach the Saige QA backend. Check that it is running.");
   }
   if (res.status === 401 && !path.startsWith("/auth/")) onUnauthorized?.();
   const text = await res.text();

@@ -24,7 +24,7 @@ def seed(db: Session) -> Project:
         return existing
     now = utcnow()
     p = Project(platform="spira", external_id=DEMO_EXTERNAL_ID, name="Northwind Pay (synthetic demo)",
-                description="Synthetic project for exploring TouQA AI. No data comes from a real system.",
+                description="Synthetic project for exploring Saige QA AI. No data comes from a real system.",
                 template_id=None, is_demo=True, last_synced_at=now, settings={}, raw={"synthetic": True})
     db.add(p)
     db.flush()

@@ -236,7 +236,7 @@ function ProjectImport({ spiraOk }: { spiraOk: boolean }) {
   });
   return (
     <Card>
-      <CardHeader title="Projects" description="Choose which Spira projects TouQA works with"
+      <CardHeader title="Projects" description="Choose which Spira projects Saige QA works with"
         actions={<Button size="sm" variant="outline" loading={seed.isPending} onClick={() => seed.mutate()}>Load demo project</Button>} />
       <CardBody>
         {!spiraOk ? <p className="text-sm text-muted-foreground">Connect Spira to list your projects.</p>

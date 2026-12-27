@@ -1,4 +1,4 @@
-"""Spira → TouQA import and synchronisation.
+"""Spira → Saige QA import and synchronisation.
 
 * Records are upserted by (project_id, external_id); Spira remains authoritative.
 * A content hash detects unchanged records; their expensive sub-resources (test steps,

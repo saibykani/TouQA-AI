@@ -210,7 +210,7 @@ def sections_to_html(sections: list[tuple[str, object]], simulated: bool) -> str
             out.append(f"<pre>{html.escape(str(value[1]))}</pre>")
         else:
             out.append("".join(f"<p>{html.escape(p).replace(chr(10), '<br />')}</p>" for p in str(value).split("\n\n")))
-    out.append(f"<p><em>Drafted with TouQA AI{' (simulated provider)' if simulated else ''}; reviewed and approved by the reporter.</em></p>")
+    out.append(f"<p><em>Drafted with Saige QA AI{' (simulated provider)' if simulated else ''}; reviewed and approved by the reporter.</em></p>")
     return "".join(out)
 
 
@@ -448,7 +448,7 @@ def _submit_spira(db: Session, project: Project, draft: IncidentDraft, job_id: i
             db.commit()
 
         def up(a: Attachment, data: bytes) -> str:
-            doc = client.upload_document(pid, a.original_filename, data, description="Evidence attached via TouQA AI",
+            doc = client.upload_document(pid, a.original_filename, data, description="Evidence attached via Saige QA AI",
                                          artifact="incident", artifact_id=int(inc_id))
             return str((doc or {}).get("AttachmentId") or "")
 

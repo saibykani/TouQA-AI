@@ -38,5 +38,5 @@ def test_project_and_first_pages(live):
 @pytest.mark.skipif(os.getenv("LIVE_ALLOW_WRITES", "").lower() != "true", reason="live writes disabled")
 def test_create_folder_in_test_project(live):
     c, pid = live
-    f = c.create_test_case_folder(pid, "TouQA live test (safe to delete)", None)
+    f = c.create_test_case_folder(pid, "Saige QA live test (safe to delete)", None)
     assert f.get("TestCaseFolderId")

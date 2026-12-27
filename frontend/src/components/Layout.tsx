@@ -78,7 +78,7 @@ export default function Layout() {
     <nav className="flex h-full flex-col">
       <div className="flex h-14 items-center gap-2 border-b px-4">
         <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">TQ</div>
-        <span className="font-semibold">{config?.app_name ?? "TouQA AI"}</span>
+        <span className="font-semibold">{config?.app_name ?? "Saige QA AI"}</span>
         {config?.demo_mode && <Badge tone="violet" className="ml-auto">Demo</Badge>}
       </div>
       <div className="flex-1 overflow-y-auto px-2 py-3">

@@ -22,7 +22,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "TouQA AI"
+    app_name: str = "Saige QA AI"
     environment: Literal["development", "test", "production"] = "development"
     log_level: str = "INFO"
 

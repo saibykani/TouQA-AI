@@ -99,7 +99,7 @@ class ProjectMetadata(Base):
 
 
 class FieldMapping(TimestampMixin, Base):
-    """Maps a canonical TouQA value (e.g. priority 'high') to an external allowed value."""
+    """Maps a canonical Saige QA value (e.g. priority 'high') to an external allowed value."""
 
     __tablename__ = "field_mappings"
     __table_args__ = (

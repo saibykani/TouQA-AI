@@ -26,7 +26,7 @@ SPIRA_CAPABILITIES = {
     "test_sets": True, "test_set_folders": True, "test_set_membership": True,
     "incidents": True, "create_incident": True, "attachments_upload": True, "attachments_list": True,
     "releases_and_iterations": True, "workflow_fields": True, "custom_property_definitions": True,
-    "create_test_set_folder": False,  # not used by TouQA (test case folders only)
+    "create_test_set_folder": False,  # not used by Saige QA (test case folders only)
 }
 
 

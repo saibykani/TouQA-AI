@@ -76,7 +76,7 @@ export default function Sync() {
 
   return (
     <>
-      <PageHeader title="Synchronization" description={<>Import records from Spira into TouQA. Read-only — nothing is changed in Spira. Last sync {timeAgo(project.last_synced_at)}.</>} />
+      <PageHeader title="Synchronization" description={<>Import records from Spira into Saige QA. Read-only — nothing is changed in Spira. Last sync {timeAgo(project.last_synced_at)}.</>} />
       {project.is_demo && <Notice tone="blue" className="mb-4">The demo project uses synthetic data and is not synchronised from Spira.</Notice>}
       <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
         <Card className="h-fit">

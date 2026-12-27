@@ -28,7 +28,7 @@ function TestCaseDetail({ id, onClose }: { id: number; onClose: () => void }) {
               <KV label="Priority">{t.priority}</KV>
               <KV label="Type">{t.type}</KV>
               <KV label="Owner">{t.owner}</KV>
-              <KV label="Origin">{t.origin === "touqa" ? <Badge tone="violet">TouQA</Badge> : "Spira"}</KV>
+              <KV label="Origin">{t.origin === "touqa" ? <Badge tone="violet">Saige QA</Badge> : "Spira"}</KV>
               <KV label="Synced">{fmtDate(t.synced_at)}</KV>
             </div>
           </div>
@@ -72,10 +72,10 @@ export default function TestCases() {
   if (!project) return <NoProject />;
   return (
     <>
-      <PageHeader title="Test Cases" description="Test cases imported from Spira, including ones created through TouQA." />
+      <PageHeader title="Test Cases" description="Test cases imported from Spira, including ones created through Saige QA." />
       <RecordTable<any>
         endpoint="/test-cases" projectId={project.id} placeholder="Search name or TC:id" filters={{ origin }}
-        extra={<Select className="h-9 w-40" value={origin} onChange={(e) => setOrigin(e.target.value)}><option value="">All origins</option><option value="spira">From Spira</option><option value="touqa">Created by TouQA</option></Select>}
+        extra={<Select className="h-9 w-40" value={origin} onChange={(e) => setOrigin(e.target.value)}><option value="">All origins</option><option value="spira">From Spira</option><option value="touqa">Created by Saige QA</option></Select>}
         columns={[
           { header: "ID", cell: (r) => <span className="font-mono text-xs text-muted-foreground">TC:{r.external_id}</span>, className: "w-24" },
           { header: "Name", cell: (r) => <span className="font-medium">{r.name}</span> },
@@ -83,7 +83,7 @@ export default function TestCases() {
           { header: "Execution", cell: (r) => <StatusBadge status={r.execution_status} /> },
           { header: "Priority", cell: (r) => r.priority ?? "—" },
           { header: "Owner", cell: (r) => r.owner ?? "—" },
-          { header: "Origin", cell: (r) => (r.origin === "touqa" ? <Badge tone="violet">TouQA</Badge> : <span className="text-xs text-muted-foreground">Spira</span>) },
+          { header: "Origin", cell: (r) => (r.origin === "touqa" ? <Badge tone="violet">Saige QA</Badge> : <span className="text-xs text-muted-foreground">Spira</span>) },
         ]}
       />
       {open && <TestCaseDetail id={open} onClose={close} />}

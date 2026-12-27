@@ -32,7 +32,7 @@ export default function Login() {
         <div className="mb-6 flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground">TQ</div>
           <div>
-            <h1 className="text-lg font-semibold">{config?.app_name ?? "TouQA AI"}</h1>
+            <h1 className="text-lg font-semibold">{config?.app_name ?? "Saige QA AI"}</h1>
             <p className="text-xs text-muted-foreground">AI QA agent for Spira and Jira</p>
           </div>
         </div>

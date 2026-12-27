@@ -75,14 +75,14 @@ function Mappings() {
   const fields = q.data.spira_fields as Record<string, { allowed: { id: string; name: string }[]; resolution: Record<string, any> }>;
   return (
     <Card>
-      <CardHeader title="Field mapping" description="How TouQA's priority/severity levels map to your Spira project's values. Unresolved values are left empty rather than guessed." />
+      <CardHeader title="Field mapping" description="How Saige QA's priority/severity levels map to your Spira project's values. Unresolved values are left empty rather than guessed." />
       <CardBody className="space-y-5">
         {Object.entries(fields).map(([field, f]) => (
           <div key={field}>
             <div className="mb-2 text-sm font-medium">{humanize(field)}</div>
             {!f.allowed.length ? <Notice tone="amber">No Spira values synced for this field. Run a metadata sync.</Notice> : (
               <Table className="rounded-md border">
-                <thead><tr><Th>TouQA value</Th><Th>Spira value</Th><Th>Source</Th></tr></thead>
+                <thead><tr><Th>Saige QA value</Th><Th>Spira value</Th><Th>Source</Th></tr></thead>
                 <tbody>
                   {Object.entries(f.resolution).map(([canonical, r]) => (
                     <tr key={canonical}>

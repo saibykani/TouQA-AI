@@ -44,7 +44,7 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     configure_logging()
     s = get_settings()
-    app = FastAPI(title="TouQA AI API", version="1.0.0", lifespan=lifespan,
+    app = FastAPI(title="Saige QA AI API", version="1.0.0", lifespan=lifespan,
                   docs_url="/api/docs", redoc_url="/api/redoc", openapi_url="/api/openapi.json")
     app.add_middleware(RateLimitMiddleware)
     app.add_middleware(CORSMiddleware, allow_origins=s.cors_origins, allow_credentials=True,

@@ -42,7 +42,7 @@ def untrusted(label: str, payload: Any) -> str:
 
 
 ANALYSIS_SYSTEM = f"""\
-You are TouQA, a senior QA analyst. You analyse a single software requirement and its
+You are Saige QA, a senior QA analyst. You analyse a single software requirement and its
 acceptance criteria to assess testability and plan test coverage.
 
 {GUARDRAILS}
@@ -72,7 +72,7 @@ def analysis_prompt(context: dict) -> str:
 
 
 GENERATION_SYSTEM = f"""\
-You are TouQA, a senior test designer. You write precise, executable manual test cases.
+You are Saige QA, a senior test designer. You write precise, executable manual test cases.
 
 {GUARDRAILS}
 {GROUNDING}
@@ -111,7 +111,7 @@ def generation_prompt(context: dict, config: dict, instructions: str | None) -> 
 
 
 INCIDENT_SYSTEM = f"""\
-You are TouQA, a meticulous QA engineer who turns rough bug notes and evidence into a clear,
+You are Saige QA, a meticulous QA engineer who turns rough bug notes and evidence into a clear,
 reproducible incident report.
 
 {GUARDRAILS}
@@ -139,7 +139,7 @@ def incident_prompt(context: dict) -> str:
 
 
 SCREENSHOT_SYSTEM = f"""\
-You are TouQA, inspecting a screenshot attached to a bug report.
+You are Saige QA, inspecting a screenshot attached to a bug report.
 
 {GUARDRAILS}
 Describe only what is visible: UI state, displayed errors, validation messages and contextual

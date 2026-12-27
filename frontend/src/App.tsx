@@ -20,14 +20,14 @@ import Settings from "./pages/Settings";
 
 export default function App() {
   const { status, retry } = useAuth();
-  if (status === "loading") return <Loading label="Starting TouQA AI…" />;
+  if (status === "loading") return <Loading label="Starting Saige QA AI…" />;
   if (status === "offline")
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 p-6 text-center">
         <ServerOff className="h-8 w-8 text-muted-foreground" />
         <h1 className="text-lg font-semibold">Backend unavailable</h1>
         <p className="max-w-md text-sm text-muted-foreground">
-          The TouQA API could not be reached. Start the backend (see README) or check <code>VITE_API_URL</code>.
+          The Saige QA API could not be reached. Start the backend (see README) or check <code>VITE_API_URL</code>.
         </p>
         <Button onClick={retry}>Try again</Button>
       </div>

@@ -27,7 +27,7 @@ export default function NoProject() {
       <EmptyState
         icon={<FolderPlus className="h-6 w-6" />}
         title="No project selected"
-        description="Connect Spira and import a project, or load the synthetic demo project to explore TouQA without touching real systems."
+        description="Connect Spira and import a project, or load the synthetic demo project to explore Saige QA without touching real systems."
         action={
           <div className="flex gap-2">
             <Button onClick={() => navigate("/integrations")}>Connect Spira</Button>

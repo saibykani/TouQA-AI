@@ -55,7 +55,7 @@ def description_html(c: dict, requirement: Requirement | None, simulated: bool) 
                  f"{_esc(c.get('automation_suitability', ''))}</p>")
     if c.get("assumptions"):
         parts.append("<p><strong>Assumptions:</strong></p><ul>" + "".join(f"<li>{_esc(a)}</li>" for a in c["assumptions"]) + "</ul>")
-    parts.append(f"<p><em>Drafted with TouQA AI{' (simulated provider)' if simulated else ''} and approved by a reviewer.</em></p>")
+    parts.append(f"<p><em>Drafted with Saige QA AI{' (simulated provider)' if simulated else ''} and approved by a reviewer.</em></p>")
     return "".join(parts)
 
 

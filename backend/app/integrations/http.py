@@ -172,7 +172,7 @@ class ResilientClient:
                     if method in {"POST", "PUT", "PATCH", "DELETE"} and not isinstance(exc, httpx.ConnectError):
                         raise OutcomeUnknownError(
                             f"The {self.platform} request {kind} before a response arrived. The record may or "
-                            "may not have been created; TouQA will reconcile before any retry.",
+                            "may not have been created; Saige QA will reconcile before any retry.",
                             detail=str(exc),
                         ) from exc
                     raise IntegrationNetworkError(f"{self.platform} request {kind}: {exc.__class__.__name__}") from exc

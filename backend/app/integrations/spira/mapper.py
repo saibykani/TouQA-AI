@@ -1,4 +1,4 @@
-"""Pure functions that map Spira JSON records to TouQA column values.
+"""Pure functions that map Spira JSON records to Saige QA column values.
 
 Only fields present in the Spira v7.0 schemas are read. Missing fields map to ``None``
 rather than invented defaults.

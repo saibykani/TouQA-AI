@@ -29,7 +29,7 @@ export async function loadDemo(): Promise<void> {
 }
 export const demoActive = () => rec !== null;
 
-const readOnly = () => new ApiError(403, "This is a demo with made-up data, so that step is switched off. Run your own TouQA to use it.", "demo");
+const readOnly = () => new ApiError(403, "This is a demo with made-up data, so that step is switched off. Run your own Saige QA to use it.", "demo");
 
 function page(all: any[], q: URLSearchParams) {
   const term = q.get("q")?.toLowerCase();

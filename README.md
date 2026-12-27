@@ -1,4 +1,4 @@
-# TouQA AI
+# Saige QA AI
 
 An AI QA agent for **Spira** and **Jira**. It imports requirements, test cases, test sets, incidents and releases from Spira. AI analyses requirements, generates test cases you can review, and drafts incidents from your notes and screenshots. Nothing is created in Spira or Jira until a person reviews the exact payload and approves it.
 
@@ -68,7 +68,7 @@ Configuration lives in `.env` (backend) and in the app's **Integrations** screen
 
 ### Connecting Spira
 1. In Spira, open your profile, enable **RSS Feeds** and copy the **RSS token**, including the `{ }` braces.
-2. In TouQA, go to **Integrations → Spira**. Enter the URL (for example `https://yourcompany.spiraservice.net/`), your username and the token, then choose **Save & test**.
+2. In Saige QA, go to **Integrations → Spira**. Enter the URL (for example `https://yourcompany.spiraservice.net/`), your username and the token, then choose **Save & test**.
 3. Under **Projects**, choose **Add** for each project you want to use.
 4. Open **Synchronization** and start a sync.
 5. Optionally, open **Settings & Mapping** to choose the custom field that holds acceptance criteria, the default test case status and type, and how priority/severity levels map to your project's values.
@@ -84,7 +84,7 @@ For **Jira Cloud**, you need the site URL, your account email and an API token c
 2. **Generate** test cases by category. Each draft is validated and checked for duplicates against existing and sibling test cases.
 3. **Review** the drafts: edit steps, approve or reject them, and decide what to do with duplicates.
 4. **Submit:** pick a folder, review the exact Spira payloads, and tick the approval box. The approval is tied to a hash of the payload, so any change requires a new review.
-5. Submissions are idempotent. If a request times out, TouQA checks Spira before retrying instead of creating duplicates.
+5. Submissions are idempotent. If a request times out, Saige QA checks Spira before retrying instead of creating duplicates.
 
 Incident Studio follows the same steps: notes and evidence, then an AI draft, then classification, then preview and approval, then submission to Spira, Jira or both.
 
@@ -117,4 +117,4 @@ Live Spira tests (`backend/tests/live`) are skipped unless `LIVE_TESTS_ENABLED=t
 | The AI says it is not configured | Set the provider's API key in `.env`, or choose `simulated`. |
 | Coverage shows "unreliable" | Run a requirements sync with coverage enabled. |
 | Submit button disabled | Demo mode, unresolved validation errors, or the approval box isn't ticked. |
-| Status "unknown outcome" after a timeout | Open the operation and retry. TouQA checks Spira for the record before creating anything. |
+| Status "unknown outcome" after a timeout | Open the operation and retry. Saige QA checks Spira for the record before creating anything. |
